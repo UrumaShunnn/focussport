@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: focussport
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    # Attach a 1 GB disk for SQLite persistence (Render free tier: not available)
+    # disk:
+    #   name: focussport-data
+    #   mountPath: /app/data
+    #   sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: ./data/focussport.db
